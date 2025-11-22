@@ -1,0 +1,70 @@
+/*
+    Estilos CSS específicos para o accordion na página "Profissões".
+*/
+
+.accordion {
+    width: 100%;
+    margin-top: 50px;
+}
+
+.accordion-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--sidebar-border-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden; /* Garante que o conteúdo não vaze antes de expandir */
+}
+
+.accordion-header {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    padding: 20px 25px;
+    font-size: 1.2em;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.accordion-header:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.light-theme .accordion-header:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+.accordion-icon {
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    transform: rotate(45deg);
+    transition: transform 0.3s ease-out;
+    flex-shrink: 0;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding: 0 25px;
+}
+
+.accordion-content p, .accordion-content ul {
+    margin-bottom: 20px;
+}
+
+/* Estilo para quando o item está ativo/aberto */
+.accordion-item.active .accordion-header {
+    color: var(--accent-color);
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(-135deg); /* Gira a seta para cima */
+}

@@ -1,0 +1,76 @@
+/*
+    Estilos CSS específicos para a página "Impacto na Sociedade".
+*/
+
+.impact-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.impact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--sidebar-border-color);
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    /* Propriedades para a animação de scroll */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.impact-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.impact-card svg {
+    margin-bottom: 20px;
+    border-radius: 50%;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.impact-card h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.impact-card p {
+    font-size: 0.95em;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+/* Cores para Vantagens */
+.impact-card.advantage {
+    border-left: 5px solid #28a745; /* Verde */
+}
+.impact-card.advantage svg {
+    color: #28a745;
+}
+.impact-card.advantage h4 {
+    color: #28a745;
+}
+
+/* Cores para Desvantagens */
+.impact-card.disadvantage {
+    border-left: 5px solid #dc3545; /* Vermelho */
+}
+.impact-card.disadvantage svg {
+    color: #dc3545;
+}
+.impact-card.disadvantage h4 {
+    color: #dc3545;
+}
+
+/* Animação escalonada */
+.impact-card:nth-child(2) { transition-delay: 0.1s; }
+.impact-card:nth-child(3) { transition-delay: 0.2s; }
+.impact-card:nth-child(4) { transition-delay: 0.3s; }
